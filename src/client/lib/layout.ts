@@ -2,7 +2,7 @@ import '../styles/app.css';
 import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
-import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
+import { $, confirmDialog, html, raw, setHtml, showError, toast } from './dom';
 
 export interface CurrentUser {
   id: number;
@@ -14,29 +14,29 @@ export interface CurrentUser {
 interface NavItem {
   key: string;
   label: string;
-  icon: string;
   href: string;
   roles: Role[];
-  section: string;
 }
 
+const STAFF: Role[] = ['admin', 'supervisor', 'operator'];
+const EVERYONE: Role[] = [...STAFF, 'citizen'];
 const NAV: NavItem[] = [
-  { key: 'dashboard', label: 'Dasbor', icon: 'grid-1x2', href: '/app/dashboard.html', roles: ['admin', 'supervisor', 'operator', 'citizen'], section: 'Utama' },
-  { key: 'my', label: 'Laporan Saya', icon: 'chat-square-text', href: '/app/my.html', roles: ['citizen'], section: 'Utama' },
-  { key: 'new', label: 'Buat Laporan', icon: 'plus-circle', href: '/lapor.html', roles: ['citizen'], section: 'Utama' },
-  { key: 'complaints', label: 'Daftar Laporan', icon: 'inboxes', href: '/app/complaints.html', roles: ['admin', 'supervisor', 'operator'], section: 'Pengaduan' },
-  { key: 'stats', label: 'Statistik Publik', icon: 'bar-chart-line', href: '/statistik.html', roles: ['admin', 'supervisor', 'operator', 'citizen'], section: 'Pengaduan' },
-  { key: 'categories', label: 'Kategori & SLA', icon: 'tags', href: '/app/categories.html', roles: ['admin', 'supervisor'], section: 'Data Master' },
-  { key: 'regions', label: 'Wilayah', icon: 'geo-alt', href: '/app/regions.html', roles: ['admin', 'supervisor'], section: 'Data Master' },
-  { key: 'users', label: 'Manajemen Akun', icon: 'person-gear', href: '/app/users.html', roles: ['admin'], section: 'Administrasi' },
-  { key: 'activity', label: 'Log Aktivitas', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'], section: 'Administrasi' },
-  { key: 'account', label: 'Akun & Kata Sandi', icon: 'shield-lock', href: '/app/account.html', roles: ['admin', 'supervisor', 'operator', 'citizen'], section: 'Akun' },
+  { key: 'dashboard', label: 'Dasbor', href: '/app/dashboard.html', roles: EVERYONE },
+  { key: 'my', label: 'Laporan saya', href: '/app/my.html', roles: ['citizen'] },
+  { key: 'new', label: 'Buat laporan', href: '/lapor.html', roles: ['citizen'] },
+  { key: 'complaints', label: 'Daftar laporan', href: '/app/complaints.html', roles: STAFF },
+  { key: 'categories', label: 'Kategori & SLA', href: '/app/categories.html', roles: ['admin', 'supervisor'] },
+  { key: 'regions', label: 'Wilayah', href: '/app/regions.html', roles: ['admin', 'supervisor'] },
+  { key: 'users', label: 'Akun', href: '/app/users.html', roles: ['admin'] },
+  { key: 'activity', label: 'Log aktivitas', href: '/app/activity.html', roles: ['admin'] },
+  { key: 'stats', label: 'Statistik publik', href: '/statistik.html', roles: EVERYONE },
+  { key: 'account', label: 'Kata sandi', href: '/app/account.html', roles: EVERYONE },
 ];
 
 export const DEMO_NOTICE = 'Demo portofolio independen — bukan sistem resmi pemerintah. Seluruh data bersifat sintetis.';
 
 /**
- * Renders the authenticated app shell (banner, sidebar, top bar) and returns the signed-in user.
+ * Renders the authenticated app shell (banner + dark task bar; no sidebar) and returns the signed-in user.
  * Pages pass the roles allowed to view them; others are sent to the dashboard (the API enforces this too).
  */
 export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'supervisor', 'operator', 'citizen']): Promise<{ user: CurrentUser; content: HTMLElement }> {
@@ -57,67 +57,41 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 's
   // Keep page-level siblings such as modal dialogs; they are re-attached after the shell is rendered.
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const items = NAV.filter((item) => item.roles.includes(user.role));
-  const sections = [...new Set(items.map((i) => i.section))];
 
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
-    <div class="demo-banner" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>${DEMO_NOTICE}</div>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-        <a class="brand" href="/app/dashboard.html"><img src="/brand/icon.svg" class="brand-icon" width="38" height="38" alt="" />
-          <span><span class="brand-name d-block">LaporWarga</span><span class="brand-sub">Pengaduan &amp; Aspirasi</span></span></a>
-        <nav>
-          ${sections.map(
-            (section) => html`<div class="nav-section">${section}</div>
-              ${items
-                .filter((i) => i.section === section)
-                .map(
-                  (i) => html`<a class="nav-link ${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>
-                    <i class="bi bi-${i.icon}" aria-hidden="true"></i>${i.label}</a>`,
-                )}`,
-          )}
-        </nav>
-        <div class="sidebar-footer">Portofolio · data sintetis<br />v0.1</div>
-      </aside>
-      <div class="main">
-        <header class="topbar">
-          <button class="btn btn-light d-lg-none" id="menu-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Buka menu"><i class="bi bi-list fs-5"></i></button>
-          <div class="ms-auto d-flex align-items-center gap-2">
-            <div class="text-end d-none d-sm-block lh-sm">
-              <div class="fw-semibold small">${user.name}</div>
-              <div class="text-muted" style="font-size:.75rem">${ROLE_LABELS[user.role]}</div>
-            </div>
-            <span class="avatar" aria-hidden="true">${initials(user.name)}</span>
-            <button class="btn btn-outline-secondary btn-sm ms-1" id="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="d-none d-md-inline ms-1">Keluar</span></button>
-          </div>
-        </header>
-        <main class="content" id="main" tabindex="-1"></main>
-      </div>
-    </div>`,
+    <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
+    <header class="taskbar"><div class="container-fluid">
+      <a class="brand" href="/app/dashboard.html"><img src="/brand/icon.svg" width="30" height="30" alt="" />LaporWarga</a>
+      <button class="btn btn-sm menu-toggle" id="menu-toggle" aria-controls="task-nav" aria-expanded="false">Menu</button>
+      <nav id="task-nav" aria-label="Navigasi utama">
+        ${items.map((i) => html`<a class="${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>${i.label}</a>`)}
+      </nav>
+      <div class="who"><span class="name">${user.name}</span><span class="role">${ROLE_LABELS[user.role]}</span>
+        <button class="btn btn-sm btn-signout" id="logout">Keluar</button></div>
+    </div></header>
+    <main class="content" id="main" tabindex="-1"></main>`,
   );
   const main = $('#main')!;
   main.append(pageContent);
   pageContent.hidden = false;
   document.body.append(...keep);
 
-  // Mobile drawer
-  const sidebar = $('#sidebar')!;
+  // Small screens: the task list collapses behind a "Menu" button.
+  const nav = $('#task-nav')!;
   const toggle = $<HTMLButtonElement>('#menu-toggle')!;
-  const close = () => {
-    sidebar.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    $('.sidebar-backdrop')?.remove();
-  };
   toggle.addEventListener('click', () => {
-    sidebar.classList.add('open');
-    toggle.setAttribute('aria-expanded', 'true');
-    const backdrop = document.createElement('div');
-    backdrop.className = 'sidebar-backdrop';
-    backdrop.addEventListener('click', close);
-    document.body.append(backdrop);
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
   });
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.focus();
+    }
+  });
 
   $('#logout')!.addEventListener('click', async () => {
     if (!(await confirmDialog({ title: 'Keluar', message: 'Akhiri sesi Anda sekarang?', confirmText: 'Keluar', danger: false }))) return;
@@ -148,7 +122,7 @@ export function mountPublic(activeKey: string) {
   page.remove();
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const links = [
-    ['lapor', '/lapor.html', 'Buat Laporan'],
+    ['lapor', '/lapor.html', 'Buat laporan'],
     ['lacak', '/lacak.html', 'Lacak'],
     ['statistik', '/statistik.html', 'Statistik'],
     ['masuk', '/masuk.html', 'Masuk'],
@@ -156,17 +130,17 @@ export function mountPublic(activeKey: string) {
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
-    <div class="demo-banner" role="note"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>${DEMO_NOTICE}</div>
-    <header class="site-header"><div class="container">
+    <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
+    <header class="site-header"><div class="container narrow">
       <a class="logo" href="/" aria-label="LaporWarga — beranda"><img src="/brand/logo.svg" alt="LaporWarga" width="176" height="40" /></a>
       <nav class="site-nav" aria-label="Navigasi publik">
         ${links.map(([key, href, label]) => html`<a href="${href}" class="${key === activeKey ? 'active' : ''}" ${key === activeKey ? raw('aria-current="page"') : ''}>${label}</a>`)}
       </nav>
     </div></header>
     <main id="main" tabindex="-1"></main>
-    <footer class="site-footer"><div class="container d-flex flex-wrap justify-content-between gap-2">
-      <span>LaporWarga · proyek portofolio independen · data sintetis</span>
-      <span>Tidak terhubung dengan SP4N-LAPOR! atau instansi pemerintah mana pun.</span>
+    <footer class="site-footer"><div class="container narrow">
+      <p class="mb-2"><strong>LaporWarga</strong> adalah proyek portofolio independen dengan data sintetis.</p>
+      <p class="mb-0">Tidak terhubung dengan SP4N-LAPOR! atau instansi pemerintah mana pun. Jangan kirim laporan nyata atau data pribadi.</p>
     </div></footer>`,
   );
   $('#main')!.append(page);

@@ -3,7 +3,7 @@ import { PRIORITY_LABELS, STATUS_LABELS, type Priority, type Status } from '../.
 import { emptyState, formatDate, formatDateTime, html, raw } from './dom';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, DoughnutController, ArcElement, LineController, LineElement, PointElement, Tooltip, Legend, Filler);
-Chart.defaults.font.family = "'Plus Jakarta Sans', system-ui, sans-serif";
+Chart.defaults.font.family = "'Atkinson Hyperlegible', system-ui, sans-serif";
 Chart.defaults.color = '#5b6678';
 
 export const STATUS_COLORS: Record<Status, string> = { baru: '#2563eb', diverifikasi: '#7c3aed', diproses: '#d97706', selesai: '#15803d', ditolak: '#b91c1c' };
@@ -18,10 +18,9 @@ export function dueCell(due: string, status: string, today: string) {
   return late ? html`<span class="overdue"><i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i>${formatDate(due)}</span>` : html`${formatDate(due)}`;
 }
 
-export function statCard(icon: string, tone: string, value: unknown, label: string, col = 'col-6 col-xl-3') {
-  return html`<div class="${col}"><div class="card stat-card h-100">
-    <div class="stat-icon ${tone}"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
-    <div><div class="stat-value">${value ?? '—'}</div><div class="stat-label">${label}</div></div></div></div>`;
+/** Big number with a dark left rule. `icon`/`tone` are kept for call-site compatibility but not drawn. */
+export function statCard(_icon: string, _tone: string, value: unknown, label: string, col = 'col-6 col-xl-3') {
+  return html`<div class="${col}"><div class="card stat-card h-100"><div class="stat-value">${value ?? '—'}</div><div class="stat-label">${label}</div></div></div>`;
 }
 
 /** Chart card with a hidden data table for screen readers. */
@@ -40,7 +39,7 @@ export async function drawBar(id: string, rows: { label: string; total: number }
   if (!el) return;
   new Chart(el, {
     type: 'bar',
-    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? '#0f766e', borderRadius: 6, maxBarThickness: 34 }] },
+    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? '#0369a1', borderRadius: 0, maxBarThickness: 34 }] },
     options: { indexAxis: opts.horizontal ? 'y' : 'x', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } }, y: { ticks: { precision: 0 } } } },
   });
 }
@@ -66,8 +65,8 @@ export async function drawTrend(id: string, months: { month: string; created: nu
     data: {
       labels: months.map((m) => fmt.format(new Date(`${m.month}-01T00:00:00Z`))),
       datasets: [
-        { label: 'Masuk', data: months.map((m) => m.created), borderColor: '#0f766e', backgroundColor: 'rgba(15,118,110,.12)', fill: true, tension: 0.3 },
-        { label: 'Selesai', data: months.map((m) => m.resolved), borderColor: '#ff7a59', backgroundColor: 'transparent', tension: 0.3 },
+        { label: 'Masuk', data: months.map((m) => m.created), borderColor: '#0369a1', backgroundColor: 'transparent', fill: false, tension: 0, borderWidth: 3 },
+        { label: 'Selesai', data: months.map((m) => m.resolved), borderColor: '#0f172a', backgroundColor: 'transparent', tension: 0, borderDash: [6, 4], borderWidth: 2 },
       ],
     },
     options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },

@@ -13,7 +13,7 @@ all listed packages are used as dependencies under their licenses.
 | bootstrap-icons | 1.13.2 | MIT | Icons |
 | chart.js | 4.6.2 | MIT | Dashboard charts |
 | write-excel-file | 4.1.1 | MIT | XLSX generation in the browser |
-| @fontsource/plus-jakarta-sans | 5.3.0 | OFL-1.1 (font) / MIT (package) | Self-hosted typeface |
+| @fontsource/atkinson-hyperlegible | 5.3.0 | OFL-1.1 (font) / MIT (package) | Self-hosted typeface (Braille Institute) |
 
 ## Development / build / test only
 | Package | Version | License |
