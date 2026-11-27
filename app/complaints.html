@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Daftar Laporan · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="page-header"><div><h1>Daftar Laporan</h1><p class="lead-sm" id="list-sub">Cari, saring, dan tindak lanjuti laporan warga.</p></div>
+        <button class="btn btn-outline-primary" id="export-xlsx"><i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Ekspor Excel</button></div>
+      <div class="card mb-3"><div class="card-body">
+        <form id="filters" class="filter-bar" role="search">
+          <div><label class="form-label small" for="f-q">Cari tiket / judul</label><div class="input-group"><span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span><input type="search" class="form-control" id="f-q" name="q" maxlength="100" placeholder="LW-… atau kata kunci" /></div></div>
+          <div><label class="form-label small" for="f-status">Status</label><select class="form-select" id="f-status" name="status"></select></div>
+          <div><label class="form-label small" for="f-category">Kategori</label><select class="form-select" id="f-category" name="category_id"></select></div>
+          <div><label class="form-label small" for="f-region">Kecamatan</label><select class="form-select" id="f-region" name="region_id"></select></div>
+          <div><label class="form-label small" for="f-extra">Tampilkan</label><select class="form-select" id="f-extra" name="extra">
+            <option value="">Semua</option><option value="overdue">Lewat batas waktu</option><option value="unassigned">Belum ditugaskan</option><option value="me">Ditugaskan ke saya</option></select></div>
+          <div><button type="reset" class="btn btn-light w-100">Reset</button></div>
+        </form>
+      </div></div>
+      <div class="card"><div class="table-responsive"><table class="table table-hover table-stack">
+        <thead><tr><th>Tiket</th><th>Laporan</th><th>Kecamatan</th><th>Status</th><th>Prioritas</th><th>Petugas</th><th>Batas waktu</th></tr></thead>
+        <tbody id="rows"></tbody></table></div><div id="empty"></div><div id="pager"></div></div>
+    </div>
+    <script type="module" src="/src/client/pages/complaints.ts"></script>
+  </body>
+</html>

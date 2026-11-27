@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Buat Laporan · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="container py-4" style="max-width: 860px">
+        <div class="page-header"><div><h1>Buat Laporan</h1><p class="lead-sm">Kolom bertanda * wajib diisi. Gunakan informasi fiktif — ini adalah demo publik.</p></div></div>
+        <div id="report-success" hidden></div>
+        <form id="report-form" class="card" novalidate>
+          <div class="card-body">
+            <div class="alert alert-info small" id="login-hint"><i class="bi bi-person-circle me-1" aria-hidden="true"></i>Anda melapor sebagai tamu. <a href="/masuk.html?next=/lapor.html">Masuk</a> atau <a href="/daftar.html">daftar</a> agar laporan tersimpan di akun Anda.</div>
+            <div class="row g-3">
+              <div class="col-md-6"><label class="form-label" for="category_id">Kategori *</label><select class="form-select" id="category_id" name="category_id" required></select><div class="form-text" id="sla-hint"></div></div>
+              <div class="col-md-6"><label class="form-label" for="region_id">Kecamatan *</label><select class="form-select" id="region_id" name="region_id" required></select></div>
+              <div class="col-12"><label class="form-label" for="title">Judul laporan *</label><input class="form-control" id="title" name="title" required minlength="10" maxlength="150" placeholder="mis. Lampu jalan mati di depan balai desa" /></div>
+              <div class="col-12"><label class="form-label" for="description">Uraian *</label><textarea class="form-control" id="description" name="description" rows="5" required minlength="30" maxlength="4000" aria-describedby="desc-count"></textarea><div class="form-text" id="desc-count">0 / 4000 karakter (minimal 30)</div></div>
+              <div class="col-md-8"><label class="form-label" for="location_detail">Detail lokasi *</label><input class="form-control" id="location_detail" name="location_detail" required maxlength="255" placeholder="RT/RW, patokan terdekat" /></div>
+              <div class="col-md-4"><label class="form-label" for="incident_date">Tanggal kejadian *</label><input type="date" class="form-control" id="incident_date" name="incident_date" required /></div>
+              <div class="col-12"><label class="form-label" for="files">Lampiran bukti (opsional)</label><input type="file" class="form-control" id="files" name="files" multiple accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="files-help" /><div class="form-text" id="files-help">Maksimal 3 berkas PDF/JPG/PNG, masing-masing 2 MB. Jangan unggah dokumen pribadi asli.</div></div>
+            </div>
+            <hr class="my-4" />
+            <h2 class="h6 text-uppercase text-muted">Identitas pelapor</h2>
+            <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" role="switch" id="is_anonymous" name="is_anonymous" /><label class="form-check-label" for="is_anonymous">Kirim sebagai anonim (identitas tidak disimpan dan tidak terlihat petugas)</label></div>
+            <div class="row g-3" id="guest-fields">
+              <div class="col-md-6"><label class="form-label" for="reporter_name">Nama *</label><input class="form-control" id="reporter_name" name="reporter_name" maxlength="100" autocomplete="name" /></div>
+              <div class="col-md-6"><label class="form-label" for="reporter_email">Email (opsional)</label><input type="email" class="form-control" id="reporter_email" name="reporter_email" maxlength="150" autocomplete="email" /></div>
+            </div>
+            <div class="visually-hidden" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+          </div>
+          <div class="card-footer bg-transparent d-flex justify-content-end"><button type="submit" class="btn btn-primary btn-lg" id="report-submit"><i class="bi bi-send me-2" aria-hidden="true"></i>Kirim Laporan</button></div>
+        </form>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/report.ts"></script>
+  </body>
+</html>

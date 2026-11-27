@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Beranda · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <section class="hero"><div class="container">
+        <span class="badge rounded-pill text-bg-light mb-3">Demo portofolio · data sintetis</span>
+        <h1 class="mb-3">Sampaikan keluhan dan aspirasi, pantau sampai tuntas.</h1>
+        <p class="lead mb-4">LaporWarga menyimulasikan layanan pengaduan publik: laporan tercatat dengan nomor tiket, diverifikasi, ditugaskan ke petugas, dan ditanggapi secara terbuka.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-accent btn-lg" href="/lapor.html"><i class="bi bi-megaphone me-2" aria-hidden="true"></i>Buat Laporan</a>
+          <a class="btn btn-outline-light btn-lg" href="/lacak.html"><i class="bi bi-search me-2" aria-hidden="true"></i>Lacak Laporan</a>
+        </div>
+      </div></section>
+      <div class="container hero-stats"><div class="row g-3" id="home-stats"></div></div>
+      <section class="container py-5">
+        <h2 class="h4 mb-4">Bagaimana laporan diproses</h2>
+        <div class="row g-4">
+          <div class="col-md-3"><div class="step"><span class="step-num">1</span><div><div class="fw-semibold">Kirim laporan</div><div class="text-muted small">Pilih kategori dan lokasi, lampirkan bukti. Bisa tanpa akun atau anonim.</div></div></div></div>
+          <div class="col-md-3"><div class="step"><span class="step-num">2</span><div><div class="fw-semibold">Verifikasi</div><div class="text-muted small">Supervisor memeriksa laporan dan menugaskan petugas sesuai prioritas.</div></div></div></div>
+          <div class="col-md-3"><div class="step"><span class="step-num">3</span><div><div class="fw-semibold">Tindak lanjut</div><div class="text-muted small">Petugas menangani dalam batas waktu layanan (SLA) kategori.</div></div></div></div>
+          <div class="col-md-3"><div class="step"><span class="step-num">4</span><div><div class="fw-semibold">Tanggapan terbuka</div><div class="text-muted small">Hasil penanganan dapat dilacak dengan nomor tiket dan kode pelacakan.</div></div></div></div>
+        </div>
+      </section>
+      <section class="container pb-5"><div class="row g-4">
+        <div class="col-lg-7"><div class="card h-100"><div class="card-header">Kategori layanan &amp; batas waktu</div><div class="card-body" id="home-categories"></div></div></div>
+        <div class="col-lg-5"><div class="card h-100"><div class="card-header">Coba lacak laporan demo</div><div class="card-body">
+          <p class="small text-muted">Laporan demo dapat dilacak dengan kode <code>WARGA234</code>.</p>
+          <div id="demo-tickets" class="d-grid gap-2"></div>
+        </div></div></div>
+      </div></section>
+    </div>
+    <script type="module" src="/src/client/pages/home.ts"></script>
+  </body>
+</html>

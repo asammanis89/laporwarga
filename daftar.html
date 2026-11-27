@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Daftar Akun Warga · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="container py-5" style="max-width: 560px">
+        <h1 class="h3 mb-1">Daftar akun warga</h1>
+        <p class="text-muted mb-4">Gunakan nama dan email fiktif. Akun ini hanya untuk melihat riwayat laporan Anda di demo.</p>
+        <form id="register-form" class="card" novalidate><div class="card-body">
+          <div class="mb-3"><label class="form-label" for="name">Nama</label><input class="form-control" id="name" name="name" required maxlength="100" autocomplete="name" /></div>
+          <div class="mb-3"><label class="form-label" for="email">Email</label><input type="email" class="form-control" id="email" name="email" required maxlength="150" autocomplete="email" /></div>
+          <div class="mb-3"><label class="form-label" for="password">Kata sandi</label><input type="password" class="form-control" id="password" name="password" required autocomplete="new-password" aria-describedby="pw-help" /><div class="form-text" id="pw-help">Minimal 8 karakter, mengandung huruf dan angka.</div></div>
+          <div class="mb-3"><label class="form-label" for="password_confirmation">Ulangi kata sandi</label><input type="password" class="form-control" id="password_confirmation" name="password_confirmation" required autocomplete="new-password" /></div>
+          <div class="visually-hidden" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <button type="submit" class="btn btn-primary w-100" id="register-submit">Daftar</button>
+          <p class="small text-center mt-3 mb-0">Sudah punya akun? <a href="/masuk.html">Masuk</a></p>
+        </div></form>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/register.ts"></script>
+  </body>
+</html>

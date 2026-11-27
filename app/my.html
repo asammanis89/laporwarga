@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Laporan Saya · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="page-header"><div><h1>Laporan Saya</h1><p class="lead-sm">Laporan yang Anda kirim saat masuk dengan akun ini.</p></div>
+        <a class="btn btn-primary" href="/lapor.html"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Buat Laporan</a></div>
+      <div class="card"><div class="table-responsive"><table class="table table-hover table-stack">
+        <thead><tr><th>Tiket</th><th>Laporan</th><th>Status</th><th>Diperbarui</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div id="empty"></div><div id="pager"></div></div>
+    </div>
+    <script type="module" src="/src/client/pages/my.ts"></script>
+  </body>
+</html>

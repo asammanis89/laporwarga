@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Lacak Laporan · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="container py-4" style="max-width: 860px">
+        <div class="page-header"><div><h1>Lacak Laporan</h1><p class="lead-sm">Masukkan nomor tiket dan kode pelacakan yang Anda terima saat mengirim laporan.</p></div></div>
+        <form id="track-form" class="card mb-4" novalidate><div class="card-body row g-3 align-items-end">
+          <div class="col-md-5"><label class="form-label" for="ticket">Nomor tiket</label><input class="form-control mono text-uppercase" id="ticket" name="ticket" required placeholder="LW-261127-ABCDE" maxlength="15" autocomplete="off" /></div>
+          <div class="col-md-4"><label class="form-label" for="code">Kode pelacakan</label><input class="form-control mono text-uppercase" id="code" name="code" required placeholder="8 karakter" maxlength="8" autocomplete="off" /></div>
+          <div class="col-md-3"><button type="submit" class="btn btn-primary w-100" id="track-submit"><i class="bi bi-search me-1" aria-hidden="true"></i>Lacak</button></div>
+        </div></form>
+        <div id="track-result"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/track.ts"></script>
+  </body>
+</html>
