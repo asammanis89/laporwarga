@@ -13,7 +13,8 @@ all listed packages are used as dependencies under their licenses.
 | bootstrap-icons | 1.13.2 | MIT | Icons |
 | chart.js | 4.6.2 | MIT | Dashboard charts |
 | write-excel-file | 4.1.1 | MIT | XLSX generation in the browser |
-| @fontsource/atkinson-hyperlegible | 5.3.0 | OFL-1.1 (font) / MIT (package) | Self-hosted typeface (Braille Institute) |
+| @fontsource/manrope | 5.3.0 | OFL-1.1 (font) / MIT (package) | Self-hosted typeface |
+| gsap (+ ScrollTrigger) | 3.15.1 | GSAP Standard "No Charge" License (https://gsap.com/standard-license) | Page motion |
 
 ## Development / build / test only
 | Package | Version | License |
@@ -32,3 +33,8 @@ all listed packages are used as dependencies under their licenses.
 
 - MariaDB 10.4.32 from the local XAMPP install (GPL-2.0) — used only to run the test suite against a MySQL-family engine.
 - Spacefast CLI 0.10.0 (`npx spacefast`) — deployment tooling.
+
+## Photos
+| File | Author | Source | License |
+|---|---|---|---|
+| `public/img/hero.webp` | Muhammad Syafi Al-adam | https://unsplash.com/photos/people-walking-on-park-near-high-rise-buildings-during-daytime-xbaaMKy99xk | Unsplash License (free use, no attribution required; credited anyway) |

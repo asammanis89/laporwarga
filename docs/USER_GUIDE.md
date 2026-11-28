@@ -26,3 +26,16 @@ Akun demo (sandi `Demo12345`): `warga@`, `petugas@`, `supervisor@`, `admin@lapor
 ## Administrator
 Semua fitur supervisor + **Kategori & SLA**, **Wilayah**, **Manajemen Akun**, **Log Aktivitas**, dan **Pulihkan data demo** di dasbor.
 Di mode demo, akun demo bersama dikunci (sandi/peran/status tidak bisa diubah).
+
+## Tampilan Situs (khusus administrator)
+Menu **Tampilan Situs** dipakai untuk mengganti foto dan teks utama di beranda.
+1. Pilih atau seret foto ke kotak **Foto beranda**. Format JPG, PNG, atau WebP, maksimal 2 MB.
+2. Ubah **Judul** dan **Keterangan**, lalu tekan **Simpan**. Kolom yang dikosongkan kembali ke teks bawaan.
+3. Tekan **Lihat hasil** untuk membuka beranda.
+4. **Kembalikan ke bawaan** menghapus semua perubahan.
+
+Karena ini demo publik, perubahan hanya tersimpan di browser yang Anda pakai (IndexedDB/localStorage).
+Pengunjung lain tetap melihat tampilan bawaan, dan perubahan hilang bila data situs di browser dihapus.
+
+## Tema terang dan gelap
+Tombol bulan/matahari di bagian atas mengganti tema. Pilihan disimpan di browser; kunjungan pertama mengikuti pengaturan perangkat.

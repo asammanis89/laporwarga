@@ -32,6 +32,7 @@ const NAV: NavItem[] = [
   { key: 'regions', label: 'Wilayah', icon: 'geo-alt-fill', href: '/app/regions.html', roles: ['admin', 'supervisor'] },
   { key: 'users', label: 'Akun', icon: 'people-fill', href: '/app/users.html', roles: ['admin'] },
   { key: 'activity', label: 'Log', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'] },
+  { key: 'site', label: 'Tampilan Situs', icon: 'palette-fill', href: '/app/site.html', roles: ['admin'] },
   { key: 'stats', label: 'Statistik', icon: 'bar-chart-fill', href: '/statistik.html', roles: EVERYONE },
   { key: 'account', label: 'Kata Sandi', icon: 'shield-lock-fill', href: '/app/account.html', roles: EVERYONE },
 ];

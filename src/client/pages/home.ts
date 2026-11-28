@@ -2,7 +2,10 @@ import '../styles/app.css';
 import { api } from '../lib/api';
 import { $, html, setHtml } from '../lib/dom';
 import { mountPublic } from '../lib/layout';
+import { applyOverrides } from '../lib/site-overrides';
 
+// Texts are applied synchronously (before the headline animation); the photo follows once IndexedDB answers.
+void applyOverrides();
 mountPublic('home');
 
 /** Icon per seeded category name; unknown categories fall back to a generic speech bubble. */

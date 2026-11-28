@@ -37,15 +37,15 @@ page("index.html", "Beranda", """      <div class="container">
         <section class="hero-card" aria-labelledby="home-title">
           <div class="text">
             <span class="eyebrow"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Layanan Pengaduan Warga · Demo</span>
-            <h1 id="home-title">Sampaikan keluhan, <span>pantau sampai tuntas.</span></h1>
-            <p>Setiap laporan dapat nomor tiket. Supervisor memeriksanya, petugas menanganinya sesuai batas waktu, dan jawabannya bisa dilihat siapa saja. Tidak perlu akun, boleh anonim.</p>
+            <h1 id="home-title" data-editable="hero_title">Sampaikan keluhan, <span>pantau sampai tuntas.</span></h1>
+            <p data-editable="hero_text">Setiap laporan dapat nomor tiket. Supervisor memeriksanya, petugas menanganinya sesuai batas waktu, dan jawabannya bisa dilihat siapa saja. Tidak perlu akun, boleh anonim.</p>
             <div class="actions">
               <a class="btn btn-accent" href="/lapor.html"><i class="bi bi-megaphone-fill me-2" aria-hidden="true"></i>Buat Laporan</a>
               <a class="btn btn-outline-primary" href="/lacak.html"><i class="bi bi-search me-2" aria-hidden="true"></i>Lacak Laporan</a>
             </div>
             <p class="small text-muted mt-3 mb-0">Demo portofolio dengan data sintetis. Jangan kirim laporan sungguhan.</p>
           </div>
-          <div class="photo" role="img" aria-label="Foto taman kota dengan gedung tinggi">
+          <div class="photo" data-editable-bg="hero" role="img" aria-label="Foto taman kota dengan gedung tinggi">
             <div class="float-stat top"><span class="ico"><i class="bi bi-inboxes-fill" aria-hidden="true"></i></span><span><b id="hero-total">—</b>laporan tercatat</span></div>
             <div class="float-stat"><span class="ico"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span><b id="hero-sla">—</b>selesai tepat waktu</span></div>
           </div>
@@ -201,6 +201,36 @@ page("app/my.html", "Laporan Saya", """      <div class="page-header"><div><h1>L
 
 page("app/my-complaint.html", "Detail Laporan Saya", f"""      <nav aria-label="breadcrumb"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="/app/my.html">Laporan Saya</a></li><li class="breadcrumb-item active" aria-current="page" id="crumb">Detail</li></ol></nav>
       <div id="detail">{SPINNER}</div>""", "my-complaint")
+
+page("app/site.html", "Tampilan Situs", """      <div class="page-header"><div><h1>Tampilan Situs</h1><p class="lead-sm">Ganti foto dan teks utama di beranda.</p></div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-outline-primary" href="/"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Lihat hasil</a>
+          <button type="button" class="btn btn-outline-danger" id="site-reset"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Kembalikan ke bawaan</button>
+        </div></div>
+      <div class="alert alert-info small"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Perubahan di halaman ini hanya tersimpan di browser Anda. Pengunjung lain tetap melihat tampilan bawaan.</div>
+      <div class="row g-3">
+        <div class="col-lg-6"><div class="card h-100">
+          <div class="card-header">Foto beranda</div>
+          <div class="card-body">
+            <div id="hero-preview" class="mb-3"></div>
+            <div class="dropzone" id="hero-dropzone">
+              <i class="bi bi-cloud-arrow-up fs-3 d-block mb-1" aria-hidden="true"></i>
+              <label class="form-label fw-semibold" for="hero-file">Pilih foto baru atau seret ke sini</label>
+              <input type="file" class="form-control" id="hero-file" accept="image/jpeg,image/png,image/webp" aria-describedby="hero-file-help hero-file-error" />
+              <div class="invalid-feedback" id="hero-file-error"></div>
+              <div class="form-text" id="hero-file-help">JPG, PNG, atau WebP, maksimal 2 MB. Foto melebar (landscape) hasilnya paling bagus.</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="col-lg-6"><form class="card h-100" id="text-form" novalidate>
+          <div class="card-header">Teks beranda</div>
+          <div class="card-body">
+            <div class="mb-3"><label class="form-label" for="hero_title">Judul</label><input class="form-control" id="hero_title" name="hero_title" placeholder="Sampaikan keluhan, pantau sampai tuntas." aria-describedby="hero-title-help" /><div class="form-text" id="hero-title-help">Kosongkan untuk memakai judul bawaan.</div></div>
+            <div><label class="form-label" for="hero_text">Keterangan</label><textarea class="form-control" id="hero_text" name="hero_text" rows="4" placeholder="Setiap laporan dapat nomor tiket. Supervisor memeriksanya, petugas menanganinya sesuai batas waktu, dan jawabannya bisa dilihat siapa saja. Tidak perlu akun, boleh anonim." aria-describedby="hero-text-help"></textarea><div class="form-text" id="hero-text-help">Kosongkan untuk memakai keterangan bawaan.</div></div>
+          </div>
+          <div class="card-footer bg-transparent text-end"><button type="submit" class="btn btn-primary" id="text-submit">Simpan teks</button></div>
+        </form></div>
+      </div>""", "site")
 
 CRUD_MODAL = """
     <div class="modal fade" id="crud-modal" tabindex="-1" aria-labelledby="crud-title" aria-hidden="true">

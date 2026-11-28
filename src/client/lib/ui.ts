@@ -54,7 +54,7 @@ export async function drawBar(id: string, rows: { label: string; total: number }
   if (!el) return;
   new Chart(el, {
     type: 'bar',
-    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? ['#1e4599', '#f59e0b', '#16a34a', '#0ea5e9', '#8b5cf6', '#ef4444', '#ec4899', '#14b8a6'], borderRadius: 8, maxBarThickness: 34 }] },
+    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? ['#174a6e', '#1f7a63', '#2a9df4', '#9aa3a8', '#7c5cd6', '#e0675a', '#d4a72c', '#14b8a6'], borderRadius: 8, maxBarThickness: 34 }] },
     options: { indexAxis: opts.horizontal ? 'y' : 'x', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } }, y: { ticks: { precision: 0 } } } },
   });
 }
@@ -80,8 +80,8 @@ export async function drawTrend(id: string, months: { month: string; created: nu
     data: {
       labels: months.map((m) => fmt.format(new Date(`${m.month}-01T00:00:00Z`))),
       datasets: [
-        { label: 'Masuk', data: months.map((m) => m.created), borderColor: '#1e4599', backgroundColor: 'rgba(30,69,153,.1)', fill: true, tension: 0.35, borderWidth: 3 },
-        { label: 'Selesai', data: months.map((m) => m.resolved), borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.35, borderWidth: 3 },
+        { label: 'Masuk', data: months.map((m) => m.created), borderColor: '#174a6e', backgroundColor: 'rgba(23,74,110,.1)', fill: true, tension: 0.35, borderWidth: 3 },
+        { label: 'Selesai', data: months.map((m) => m.resolved), borderColor: '#1f7a63', backgroundColor: 'transparent', tension: 0.35, borderWidth: 3 },
       ],
     },
     options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
