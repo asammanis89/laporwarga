@@ -12,6 +12,7 @@ def page(path, title, body, script, extra_after=""):
 <html lang="id">
   <head>
     <meta charset="utf-8" />
+    <script src="/theme-init.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="LaporWarga — demo layanan pengaduan dan aspirasi warga (proyek portofolio independen, data sintetis)." />
     <meta name="robots" content="noindex" />
@@ -32,42 +33,54 @@ def page(path, title, body, script, extra_after=""):
 
 SPINNER = '<div class="state-box"><div class="spinner-border text-primary" role="status"><span class="visually-hidden">Memuat…</span></div></div>'
 
-page("index.html", "Beranda", """      <div class="container narrow">
-        <section class="intro">
-          <h1>Ada jalan rusak, lampu mati, atau layanan yang macet? Laporkan di sini.</h1>
-          <p class="lead">Laporan Anda dapat nomor tiket, diperiksa supervisor, dikerjakan petugas dalam batas waktu, dan dijawab secara terbuka. Bisa tanpa akun, bisa anonim.</p>
-          <div class="start-actions">
-            <a class="btn btn-primary" href="/lapor.html">Buat laporan</a>
-            <a class="btn btn-light" href="/lacak.html">Lacak laporan saya</a>
+page("index.html", "Beranda", """      <div class="container">
+        <section class="hero-card" aria-labelledby="home-title">
+          <div class="text">
+            <span class="eyebrow"><i class="bi bi-shield-check me-1" aria-hidden="true"></i>Layanan Pengaduan Warga · Demo</span>
+            <h1 id="home-title">Sampaikan keluhan, <span>pantau sampai tuntas.</span></h1>
+            <p>Setiap laporan dapat nomor tiket. Supervisor memeriksanya, petugas menanganinya sesuai batas waktu, dan jawabannya bisa dilihat siapa saja. Tidak perlu akun, boleh anonim.</p>
+            <div class="actions">
+              <a class="btn btn-accent" href="/lapor.html"><i class="bi bi-megaphone-fill me-2" aria-hidden="true"></i>Buat Laporan</a>
+              <a class="btn btn-outline-primary" href="/lacak.html"><i class="bi bi-search me-2" aria-hidden="true"></i>Lacak Laporan</a>
+            </div>
+            <p class="small text-muted mt-3 mb-0">Demo portofolio dengan data sintetis. Jangan kirim laporan sungguhan.</p>
           </div>
-          <p class="small text-muted mt-3 mb-0">Ini demo portofolio dengan data sintetis. Jangan kirim laporan sungguhan.</p>
+          <div class="photo" role="img" aria-label="Foto taman kota dengan gedung tinggi">
+            <div class="float-stat top"><span class="ico"><i class="bi bi-inboxes-fill" aria-hidden="true"></i></span><span><b id="hero-total">—</b>laporan tercatat</span></div>
+            <div class="float-stat"><span class="ico"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><span><b id="hero-sla">—</b>selesai tepat waktu</span></div>
+          </div>
         </section>
-        <section class="block" aria-labelledby="numbers-title">
-          <h2 id="numbers-title">Layanan ini dalam angka</h2>
-          <dl class="numbers" id="home-stats"></dl>
-          <p class="mt-3 mb-0"><a href="/statistik.html">Lihat statistik lengkap per kategori dan kecamatan</a></p>
+
+        <section class="section" aria-labelledby="svc-title">
+          <div class="section-head"><div><h2 id="svc-title">Layanan pengaduan</h2><p>Pilih jenis masalahnya. Tiap kategori punya batas waktu penanganan sendiri.</p></div><a href="/lapor.html">Buat laporan</a></div>
+          <div class="row g-3" id="home-categories"></div>
         </section>
-        <section class="block" aria-labelledby="steps-title">
-          <h2 id="steps-title">Apa yang terjadi setelah Anda melapor</h2>
-          <ol class="steps">
-            <li><strong>Laporan tercatat</strong><span class="text-muted">Anda menerima nomor tiket dan kode pelacakan. Simpan keduanya.</span></li>
-            <li><strong>Diperiksa supervisor</strong><span class="text-muted">Laporan diverifikasi, diberi prioritas, lalu ditugaskan ke petugas.</span></li>
-            <li><strong>Dikerjakan petugas</strong><span class="text-muted">Setiap kategori punya batas waktu layanan (SLA), lihat daftar di bawah.</span></li>
-            <li><strong>Dijawab terbuka</strong><span class="text-muted">Tanggapan dan status bisa Anda lacak kapan saja dengan nomor tiket.</span></li>
-          </ol>
-        </section>
-        <section class="block" aria-labelledby="sla-title">
-          <h2 id="sla-title">Jenis laporan dan batas waktunya</h2>
-          <dl class="service-list" id="home-categories"></dl>
-        </section>
-        <section class="block" aria-labelledby="demo-title">
-          <h2 id="demo-title">Coba lacak laporan contoh</h2>
-          <p>Gunakan kode pelacakan <code>WARGA234</code> untuk tiket di bawah ini.</p>
+
+        <section class="section" aria-labelledby="steps-title"><div class="row g-3">
+          <div class="col-lg-8">
+            <div class="section-head"><div><h2 id="steps-title">Cara kerja LaporWarga</h2><p>Dari laporan masuk sampai ada jawaban.</p></div></div>
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="step-card"><span class="num">01</span><span class="ico"><i class="bi bi-pencil-square" aria-hidden="true"></i></span><h3>Kirim laporan</h3><p>Pilih kategori dan kecamatan, tulis uraian, lampirkan bukti bila ada.</p></div></div>
+              <div class="col-sm-6"><div class="step-card"><span class="num">02</span><span class="ico"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></span><h3>Diverifikasi</h3><p>Supervisor memeriksa laporan, memberi prioritas, lalu menugaskan petugas.</p></div></div>
+              <div class="col-sm-6"><div class="step-card"><span class="num">03</span><span class="ico"><i class="bi bi-tools" aria-hidden="true"></i></span><h3>Ditindaklanjuti</h3><p>Petugas menangani laporan dalam batas waktu layanan (SLA) kategori.</p></div></div>
+              <div class="col-sm-6"><div class="step-card"><span class="num">04</span><span class="ico"><i class="bi bi-chat-left-text-fill" aria-hidden="true"></i></span><h3>Dijawab terbuka</h3><p>Status dan tanggapan bisa dilacak kapan saja dengan nomor tiket.</p></div></div>
+            </div>
+          </div>
+          <div class="col-lg-4"><div class="stat-panel">
+            <h2><i class="bi bi-bar-chart-fill me-2" aria-hidden="true"></i>Layanan dalam angka</h2>
+            <div class="grid" id="home-stats"></div>
+            <a href="/statistik.html">Lihat statistik lengkap <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </div></div>
+        </div></section>
+
+        <section class="section"><div class="card"><div class="card-body d-flex flex-wrap align-items-center gap-3">
+          <div class="me-auto"><h2 class="h5 mb-1"><i class="bi bi-ticket-perforated-fill text-warning me-2" aria-hidden="true"></i>Coba lacak laporan contoh</h2>
+            <p class="text-muted mb-0 small">Gunakan kode pelacakan <code>WARGA234</code> untuk tiket berikut.</p></div>
           <div id="demo-tickets" class="d-flex flex-wrap gap-2"></div>
-        </section>
+        </div></div></section>
       </div>""", "home")
 
-page("lapor.html", "Buat Laporan", """      <div class="container py-4" style="max-width: 760px">
+page("lapor.html", "Buat Laporan", """      <div class="container py-4" style="max-width: 920px">
         <div class="page-header"><div><h1>Buat Laporan</h1><p class="lead-sm">Kolom bertanda * wajib diisi. Gunakan informasi fiktif — ini adalah demo publik.</p></div></div>
         <div id="report-success" hidden></div>
         <form id="report-form" class="card" novalidate>
@@ -95,7 +108,7 @@ page("lapor.html", "Buat Laporan", """      <div class="container py-4" style="m
         </form>
       </div>""", "report")
 
-page("lacak.html", "Lacak Laporan", """      <div class="container py-4" style="max-width: 760px">
+page("lacak.html", "Lacak Laporan", """      <div class="container py-4" style="max-width: 920px">
         <div class="page-header"><div><h1>Lacak Laporan</h1><p class="lead-sm">Masukkan nomor tiket dan kode pelacakan yang Anda terima saat mengirim laporan.</p></div></div>
         <form id="track-form" class="card mb-4" novalidate><div class="card-body row g-3 align-items-end">
           <div class="col-md-5"><label class="form-label" for="ticket">Nomor tiket</label><input class="form-control mono text-uppercase" id="ticket" name="ticket" required placeholder="LW-261127-ABCDE" maxlength="15" autocomplete="off" /></div>

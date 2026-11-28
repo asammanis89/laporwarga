@@ -5,23 +5,43 @@ import { mountPublic } from '../lib/layout';
 
 mountPublic('home');
 
+/** Icon per seeded category name; unknown categories fall back to a generic speech bubble. */
+const CATEGORY_ICON: Record<string, string> = {
+  'Jalan & Jembatan': 'signpost-split-fill',
+  'Kebersihan & Sampah': 'trash3-fill',
+  'Penerangan Jalan Umum': 'lightbulb-fill',
+  'Drainase & Banjir': 'water',
+  'Pelayanan Administrasi': 'file-earmark-text-fill',
+  Kesehatan: 'heart-pulse-fill',
+  Pendidikan: 'mortarboard-fill',
+  'Ketertiban Umum': 'cone-striped',
+};
+
 const [stats, options] = await Promise.all([api('/public/stats').catch(() => null), api('/public/options').catch(() => null)]);
 
 if (stats) {
   const t = stats.totals;
+  const sla = t.sla_compliance_pct === null ? '—' : `${t.sla_compliance_pct}%`;
+  $('#hero-total')!.textContent = String(t.total);
+  $('#hero-sla')!.textContent = sla;
   const rows: [unknown, string][] = [
     [t.total, 'laporan masuk'],
     [t.open, 'sedang ditangani'],
     [t.resolved, 'sudah selesai'],
-    [t.sla_compliance_pct === null ? '—' : `${t.sla_compliance_pct}%`, 'selesai tepat waktu (12 bulan terakhir)'],
+    [sla, 'tepat waktu (12 bln)'],
   ];
-  setHtml($('#home-stats'), html`${rows.map(([v, l]) => html`<div><dt>${l}</dt><dd>${v}</dd></div>`)}`);
+  setHtml($('#home-stats'), html`${rows.map(([v, l]) => html`<div><b>${v}</b><span>${l}</span></div>`)}`);
 }
 
 if (options) {
   setHtml(
     $('#home-categories'),
-    html`${options.categories.map((c: any) => html`<div><dt>${c.name}<span>${c.description ?? ''}</span></dt><dd>${c.sla_days} hari</dd></div>`)}`,
+    html`${options.categories.map(
+      (c: any, i: number) => html`<div class="col-6 col-md-4 col-lg-3"><a class="service-tile" href="/lapor.html">
+        <span class="ico tone-${i % 8}"><i class="bi bi-${CATEGORY_ICON[c.name] ?? 'chat-square-text-fill'}" aria-hidden="true"></i></span>
+        <span class="name">${c.name}</span><span class="desc">${c.description ?? ''}</span>
+        <span class="sla"><i class="bi bi-clock me-1" aria-hidden="true"></i>Maks. ${c.sla_days} hari</span></a></div>`,
+    )}`,
   );
 }
 

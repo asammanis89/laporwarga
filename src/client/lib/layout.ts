@@ -2,7 +2,9 @@ import '../styles/app.css';
 import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
-import { $, confirmDialog, html, raw, setHtml, showError, toast } from './dom';
+import { startMotion } from './motion';
+import { initTheme, themeToggleButton } from './theme';
+import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
 
 export interface CurrentUser {
   id: number;
@@ -14,6 +16,7 @@ export interface CurrentUser {
 interface NavItem {
   key: string;
   label: string;
+  icon: string;
   href: string;
   roles: Role[];
 }
@@ -21,22 +24,22 @@ interface NavItem {
 const STAFF: Role[] = ['admin', 'supervisor', 'operator'];
 const EVERYONE: Role[] = [...STAFF, 'citizen'];
 const NAV: NavItem[] = [
-  { key: 'dashboard', label: 'Dasbor', href: '/app/dashboard.html', roles: EVERYONE },
-  { key: 'my', label: 'Laporan saya', href: '/app/my.html', roles: ['citizen'] },
-  { key: 'new', label: 'Buat laporan', href: '/lapor.html', roles: ['citizen'] },
-  { key: 'complaints', label: 'Daftar laporan', href: '/app/complaints.html', roles: STAFF },
-  { key: 'categories', label: 'Kategori & SLA', href: '/app/categories.html', roles: ['admin', 'supervisor'] },
-  { key: 'regions', label: 'Wilayah', href: '/app/regions.html', roles: ['admin', 'supervisor'] },
-  { key: 'users', label: 'Akun', href: '/app/users.html', roles: ['admin'] },
-  { key: 'activity', label: 'Log aktivitas', href: '/app/activity.html', roles: ['admin'] },
-  { key: 'stats', label: 'Statistik publik', href: '/statistik.html', roles: EVERYONE },
-  { key: 'account', label: 'Kata sandi', href: '/app/account.html', roles: EVERYONE },
+  { key: 'dashboard', label: 'Dasbor', icon: 'grid-1x2-fill', href: '/app/dashboard.html', roles: EVERYONE },
+  { key: 'my', label: 'Laporan Saya', icon: 'chat-square-text-fill', href: '/app/my.html', roles: ['citizen'] },
+  { key: 'new', label: 'Buat Laporan', icon: 'plus-circle-fill', href: '/lapor.html', roles: ['citizen'] },
+  { key: 'complaints', label: 'Daftar Laporan', icon: 'inboxes-fill', href: '/app/complaints.html', roles: STAFF },
+  { key: 'categories', label: 'Kategori & SLA', icon: 'tags-fill', href: '/app/categories.html', roles: ['admin', 'supervisor'] },
+  { key: 'regions', label: 'Wilayah', icon: 'geo-alt-fill', href: '/app/regions.html', roles: ['admin', 'supervisor'] },
+  { key: 'users', label: 'Akun', icon: 'people-fill', href: '/app/users.html', roles: ['admin'] },
+  { key: 'activity', label: 'Log', icon: 'clock-history', href: '/app/activity.html', roles: ['admin'] },
+  { key: 'stats', label: 'Statistik', icon: 'bar-chart-fill', href: '/statistik.html', roles: EVERYONE },
+  { key: 'account', label: 'Kata Sandi', icon: 'shield-lock-fill', href: '/app/account.html', roles: EVERYONE },
 ];
 
 export const DEMO_NOTICE = 'Demo portofolio independen — bukan sistem resmi pemerintah. Seluruh data bersifat sintetis.';
 
 /**
- * Renders the authenticated app shell (banner + dark task bar; no sidebar) and returns the signed-in user.
+ * Renders the authenticated app shell (banner + navy task bar with icons) and returns the signed-in user.
  * Pages pass the roles allowed to view them; others are sent to the dashboard (the API enforces this too).
  */
 export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 'supervisor', 'operator', 'citizen']): Promise<{ user: CurrentUser; content: HTMLElement }> {
@@ -63,13 +66,15 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 's
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
     <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
     <header class="taskbar"><div class="container-fluid">
-      <a class="brand" href="/app/dashboard.html"><img src="/brand/icon.svg" width="30" height="30" alt="" />LaporWarga</a>
-      <button class="btn btn-sm menu-toggle" id="menu-toggle" aria-controls="task-nav" aria-expanded="false">Menu</button>
+      <a class="brand" href="/app/dashboard.html"><img src="/brand/icon.svg" width="32" height="32" alt="" />LaporWarga</a>
+      <button class="btn btn-sm menu-toggle" id="menu-toggle" aria-controls="task-nav" aria-expanded="false"><i class="bi bi-list me-1" aria-hidden="true"></i>Menu</button>
       <nav id="task-nav" aria-label="Navigasi utama">
-        ${items.map((i) => html`<a class="${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}>${i.label}</a>`)}
+        ${items.map((i) => html`<a class="${i.key === activeKey ? 'active' : ''}" href="${i.href}" ${i.key === activeKey ? raw('aria-current="page"') : ''}><i class="bi bi-${i.icon}" aria-hidden="true"></i>${i.label}</a>`)}
       </nav>
-      <div class="who"><span class="name">${user.name}</span><span class="role">${ROLE_LABELS[user.role]}</span>
-        <button class="btn btn-sm btn-signout" id="logout">Keluar</button></div>
+      <div class="who"><span class="name text-end lh-sm">${user.name}<span class="role">${ROLE_LABELS[user.role]}</span></span>
+        ${themeToggleButton('on-dark')}
+        <span class="avatar" aria-hidden="true">${initials(user.name)}</span>
+        <button class="btn btn-sm btn-signout" id="logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span class="visually-hidden">Keluar</span></button></div>
     </div></header>
     <main class="content" id="main" tabindex="-1"></main>`,
   );
@@ -77,6 +82,8 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 's
   main.append(pageContent);
   pageContent.hidden = false;
   document.body.append(...keep);
+  initTheme();
+  startMotion();
 
   // Small screens: the task list collapses behind a "Menu" button.
   const nav = $('#task-nav')!;
@@ -122,37 +129,45 @@ export function mountPublic(activeKey: string) {
   page.remove();
   const keep = [...document.body.children].filter((el) => el.tagName !== 'SCRIPT');
   const links = [
-    ['lapor', '/lapor.html', 'Buat laporan'],
-    ['lacak', '/lacak.html', 'Lacak'],
-    ['statistik', '/statistik.html', 'Statistik'],
-    ['masuk', '/masuk.html', 'Masuk'],
+    ['home', '/', 'house-door-fill', 'Beranda'],
+    ['lacak', '/lacak.html', 'search', 'Lacak Laporan'],
+    ['statistik', '/statistik.html', 'bar-chart-fill', 'Statistik'],
+    ['masuk', '/masuk.html', 'person-circle', 'Masuk'],
   ];
+  const year = new Date().getFullYear();
   setHtml(
     document.body,
     html`<a class="visually-hidden-focusable btn btn-light position-absolute m-2" href="#main">Lewati ke konten</a>
     <div class="demo-banner" role="note">${DEMO_NOTICE}</div>
-    <header class="site-header"><div class="container narrow">
-      <a class="logo" href="/" aria-label="LaporWarga — beranda"><img src="/brand/logo.svg" alt="LaporWarga" width="176" height="40" /></a>
+    <header class="site-header"><div class="container">
+      <a class="logo" href="/" aria-label="LaporWarga — beranda"><img src="/brand/logo-on-dark.svg" alt="LaporWarga" width="176" height="40" /></a>
       <nav class="site-nav" aria-label="Navigasi publik">
-        ${links.map(([key, href, label]) => html`<a href="${href}" class="${key === activeKey ? 'active' : ''}" ${key === activeKey ? raw('aria-current="page"') : ''}>${label}</a>`)}
+        ${links.map(([key, href, icon, label]) => html`<a href="${href}" class="${key === activeKey ? 'active' : ''}" ${key === activeKey ? raw('aria-current="page"') : ''}><i class="bi bi-${icon}" aria-hidden="true"></i>${label}</a>`)}
+        ${themeToggleButton('on-dark')}
+        <a href="/lapor.html" class="cta ${activeKey === 'lapor' ? 'active' : ''}" ${activeKey === 'lapor' ? raw('aria-current="page"') : ''}><i class="bi bi-megaphone-fill" aria-hidden="true"></i>Buat Laporan</a>
       </nav>
     </div></header>
     <main id="main" tabindex="-1"></main>
-    <footer class="site-footer"><div class="container narrow">
-      <p class="mb-2"><strong>LaporWarga</strong> adalah proyek portofolio independen dengan data sintetis.</p>
-      <p class="mb-0">Tidak terhubung dengan SP4N-LAPOR! atau instansi pemerintah mana pun. Jangan kirim laporan nyata atau data pribadi.</p>
-    </div></footer>`,
+    <footer class="site-footer"><div class="container"><div class="row g-4">
+      <div class="col-md-5"><img src="/brand/logo-on-dark.svg" alt="LaporWarga" width="176" height="40" class="mb-3" />
+        <p class="mb-0">Simulasi layanan pengaduan dan aspirasi warga. Proyek portofolio independen dengan data sintetis.
+        Tidak terhubung dengan SP4N-LAPOR! atau instansi pemerintah mana pun.</p></div>
+      <div class="col-6 col-md-3"><h2>Layanan</h2><ul><li><a href="/lapor.html">Buat laporan</a></li><li><a href="/lacak.html">Lacak laporan</a></li><li><a href="/statistik.html">Statistik publik</a></li></ul></div>
+      <div class="col-6 col-md-4"><h2>Akun</h2><ul><li><a href="/masuk.html">Masuk</a></li><li><a href="/daftar.html">Daftar akun warga</a></li></ul></div>
+    </div><div class="bottom d-flex flex-wrap justify-content-between gap-2"><span>© ${year} LaporWarga · demo portofolio · jangan kirim laporan sungguhan</span><span>Foto: Muhammad Syafi Al-adam / Unsplash</span></div></div></footer>`,
   );
   $('#main')!.append(page);
   page.hidden = false;
   document.body.append(...keep);
+  initTheme();
+  startMotion();
   // Show "Dasbor" instead of "Masuk" when already signed in.
   api<{ user: CurrentUser }>('/auth/me', { redirectOn401: false })
     .then(() => {
       const login = document.querySelector<HTMLAnchorElement>('.site-nav a[href="/masuk.html"]');
       if (login) {
         login.href = '/app/dashboard.html';
-        login.textContent = 'Dasbor';
+        setHtml(login, html`<i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>Dasbor`);
       }
     })
     .catch(() => undefined);

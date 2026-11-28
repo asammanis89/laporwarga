@@ -3,8 +3,21 @@ import { PRIORITY_LABELS, STATUS_LABELS, type Priority, type Status } from '../.
 import { emptyState, formatDate, formatDateTime, html, raw } from './dom';
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, DoughnutController, ArcElement, LineController, LineElement, PointElement, Tooltip, Legend, Filler);
-Chart.defaults.font.family = "'Atkinson Hyperlegible', system-ui, sans-serif";
-Chart.defaults.color = '#5b6678';
+Chart.defaults.font.family = "'Manrope', system-ui, sans-serif";
+
+/** Chart colours follow the theme (CSS variables --chart-text / --chart-grid / --chart-surface). */
+function syncChartTheme() {
+  const css = getComputedStyle(document.body);
+  const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  Chart.defaults.color = v('--chart-text', '#5e6b88');
+  Chart.defaults.borderColor = v('--chart-grid', '#e4e9f5');
+  for (const chart of Object.values(Chart.instances)) {
+    if ((chart.config as { type?: string }).type === 'doughnut') for (const ds of chart.data.datasets) (ds as { borderColor?: string }).borderColor = v('--chart-surface', '#ffffff');
+    chart.update();
+  }
+}
+syncChartTheme();
+document.addEventListener('themechange', syncChartTheme);
 
 export const STATUS_COLORS: Record<Status, string> = { baru: '#2563eb', diverifikasi: '#7c3aed', diproses: '#d97706', selesai: '#15803d', ditolak: '#b91c1c' };
 
@@ -19,8 +32,10 @@ export function dueCell(due: string, status: string, today: string) {
 }
 
 /** Big number with a dark left rule. `icon`/`tone` are kept for call-site compatibility but not drawn. */
-export function statCard(_icon: string, _tone: string, value: unknown, label: string, col = 'col-6 col-xl-3') {
-  return html`<div class="${col}"><div class="card stat-card h-100"><div class="stat-value">${value ?? '—'}</div><div class="stat-label">${label}</div></div></div>`;
+export function statCard(icon: string, tone: string, value: unknown, label: string, col = 'col-6 col-xl-3') {
+  return html`<div class="${col}"><div class="card stat-card h-100">
+    <div class="stat-icon ${tone}"><i class="bi bi-${icon}" aria-hidden="true"></i></div>
+    <div><div class="stat-value">${value ?? '—'}</div><div class="stat-label">${label}</div></div></div></div>`;
 }
 
 /** Chart card with a hidden data table for screen readers. */
@@ -39,7 +54,7 @@ export async function drawBar(id: string, rows: { label: string; total: number }
   if (!el) return;
   new Chart(el, {
     type: 'bar',
-    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? '#0369a1', borderRadius: 0, maxBarThickness: 34 }] },
+    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? ['#1e4599', '#f59e0b', '#16a34a', '#0ea5e9', '#8b5cf6', '#ef4444', '#ec4899', '#14b8a6'], borderRadius: 8, maxBarThickness: 34 }] },
     options: { indexAxis: opts.horizontal ? 'y' : 'x', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } }, y: { ticks: { precision: 0 } } } },
   });
 }
@@ -65,8 +80,8 @@ export async function drawTrend(id: string, months: { month: string; created: nu
     data: {
       labels: months.map((m) => fmt.format(new Date(`${m.month}-01T00:00:00Z`))),
       datasets: [
-        { label: 'Masuk', data: months.map((m) => m.created), borderColor: '#0369a1', backgroundColor: 'transparent', fill: false, tension: 0, borderWidth: 3 },
-        { label: 'Selesai', data: months.map((m) => m.resolved), borderColor: '#0f172a', backgroundColor: 'transparent', tension: 0, borderDash: [6, 4], borderWidth: 2 },
+        { label: 'Masuk', data: months.map((m) => m.created), borderColor: '#1e4599', backgroundColor: 'rgba(30,69,153,.1)', fill: true, tension: 0.35, borderWidth: 3 },
+        { label: 'Selesai', data: months.map((m) => m.resolved), borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.35, borderWidth: 3 },
       ],
     },
     options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
