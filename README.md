@@ -33,32 +33,34 @@ bahkan boleh anonim.
 
 ## Alur kerjanya
 
-```mermaid
-flowchart LR
-  A[Warga mengirim laporan<br/>boleh tanpa akun / anonim] --> B[Nomor tiket +<br/>kode lacak]
-  B --> C{Supervisor}
-  C -- verifikasi --> D[Ditugaskan ke petugas]
-  C -- tolak --> X[Ditolak dengan alasan]
-  D --> E[Petugas menangani<br/>sesuai batas waktu]
-  E --> F[Selesai +<br/>jawaban terbuka]
-  B -.-> G[Warga melacak<br/>status kapan saja]
-  F -.-> G
-```
+<img src="docs/screenshots/00-alur.webp" alt="Alur: kirim laporan, dapat tiket dan kode lacak, diverifikasi supervisor, ditangani petugas, dijawab terbuka" width="100%">
 
-## Lihat tampilannya
+## Fitur andalan
+
+### Melapor dalam satu halaman
+Pilih kategori dan kecamatan, tulis kejadian, lampirkan bukti. Tidak perlu akun.
+
+<img src="docs/screenshots/03-buat-laporan.webp" alt="Form buat laporan" width="100%">
+
+### Lacak sampai tuntas
+Masukkan nomor tiket dan kode lacak untuk melihat status dan setiap tanggapan petugas.
+
+<img src="docs/screenshots/04-lacak-laporan.webp" alt="Halaman lacak laporan dengan riwayat penanganan" width="100%">
+
+### Ruang kerja supervisor
+Antrean prioritas, laporan yang lewat batas waktu, dan beban kerja tiap petugas.
+
+<img src="docs/screenshots/05-dasbor-supervisor.webp" alt="Dasbor supervisor" width="100%">
+
+## Tampilan lain
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/03-buat-laporan.webp" alt="Form buat laporan"><br><sub><b>Buat laporan</b> — pilih kategori dan kecamatan, lampirkan bukti.</sub></td>
-    <td width="50%"><img src="docs/screenshots/04-lacak-laporan.webp" alt="Halaman lacak laporan dengan riwayat penanganan"><br><sub><b>Lacak laporan</b> — status dan riwayat penanganan.</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/06-daftar-laporan.webp" alt="Daftar laporan"><br><sub><b>Daftar laporan</b> — Filter status, kategori, kecamatan, terlambat.</sub></td>
+    <td width="50%" valign="top"><img src="docs/screenshots/02-beranda-gelap.webp" alt="Tema gelap"><br><sub><b>Tema gelap</b> — Satu klik di tombol bulan/matahari.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/05-dasbor-supervisor.webp" alt="Dasbor supervisor dengan antrean prioritas dan beban kerja petugas"><br><sub><b>Dasbor supervisor</b> — antrean prioritas dan beban kerja.</sub></td>
-    <td><img src="docs/screenshots/06-daftar-laporan.webp" alt="Daftar laporan untuk petugas dengan filter"><br><sub><b>Daftar laporan</b> — filter status, kategori, kecamatan, terlambat.</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/02-beranda-gelap.webp" alt="Beranda dalam tema gelap"><br><sub><b>Tema gelap</b> — satu klik di tombol bulan/matahari.</sub></td>
-    <td align="center"><img src="docs/screenshots/07-hp.webp" alt="Beranda di layar HP" width="260"><br><sub><b>Di HP</b> — semua alur bisa dipakai dari ponsel.</sub></td>
+    <td width="50%" align="center" valign="top"><img src="docs/screenshots/07-hp.webp" alt="Tampilan di HP" width="240"><br><sub><b>Di HP</b> — Semua alur bisa dipakai dari ponsel.</sub></td>
   </tr>
 </table>
 
