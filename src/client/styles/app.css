@@ -420,3 +420,5 @@ table.visually-hidden { display: block !important; }
   .stat-card > div { min-width: 0; }
   .stat-label { overflow-wrap: anywhere; }
 }
+/* The ripple rule sets .theme-toggle to position: relative; keep the sign-in toggle pinned to its corner. */
+.theme-toggle.auth-theme { position: absolute; }
