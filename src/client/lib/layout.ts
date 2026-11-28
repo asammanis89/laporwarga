@@ -3,6 +3,7 @@ import type { Role } from '../../shared/constants';
 import { ROLE_LABELS } from '../../shared/constants';
 import { api } from './api';
 import { startMotion } from './motion';
+import { startOverflowMenus } from './overflow';
 import { initTheme, themeToggleButton } from './theme';
 import { $, confirmDialog, html, initials, raw, setHtml, showError, toast } from './dom';
 
@@ -85,6 +86,7 @@ export async function mountApp(activeKey: string, allowed: Role[] = ['admin', 's
   document.body.append(...keep);
   initTheme();
   startMotion();
+  startOverflowMenus();
 
   // Small screens: the task list collapses behind a "Menu" button.
   const nav = $('#task-nav')!;
@@ -162,6 +164,7 @@ export function mountPublic(activeKey: string) {
   document.body.append(...keep);
   initTheme();
   startMotion();
+  startOverflowMenus();
   // Show "Dasbor" instead of "Masuk" when already signed in.
   api<{ user: CurrentUser }>('/auth/me', { redirectOn401: false })
     .then(() => {
