@@ -19,7 +19,7 @@ function syncChartTheme() {
 syncChartTheme();
 document.addEventListener('themechange', syncChartTheme);
 
-export const STATUS_COLORS: Record<Status, string> = { baru: '#2563eb', diverifikasi: '#7c3aed', diproses: '#d97706', selesai: '#15803d', ditolak: '#b91c1c' };
+export const STATUS_COLORS: Record<Status, string> = { baru: '#2563eb', diverifikasi: '#0f766e', diproses: '#d97706', selesai: '#15803d', ditolak: '#b91c1c' };
 
 export const statusBadge = (s: string) => html`<span class="badge badge-status badge-${s}">${STATUS_LABELS[s as Status] ?? s}</span>`;
 export const priorityBadge = (p: string | null) =>
@@ -54,7 +54,7 @@ export async function drawBar(id: string, rows: { label: string; total: number }
   if (!el) return;
   new Chart(el, {
     type: 'bar',
-    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? ['#174a6e', '#1f7a63', '#2a9df4', '#9aa3a8', '#7c5cd6', '#e0675a', '#d4a72c', '#14b8a6'], borderRadius: 8, maxBarThickness: 34 }] },
+    data: { labels: rows.map((r) => r.label), datasets: [{ label: 'Laporan', data: rows.map((r) => r.total), backgroundColor: opts.colors ?? ['#174a6e', '#1f7a63', '#2a9df4', '#9aa3a8', '#64748b', '#e0675a', '#d4a72c', '#14b8a6'], borderRadius: 8, maxBarThickness: 34 }] },
     options: { indexAxis: opts.horizontal ? 'y' : 'x', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { precision: 0 } }, y: { ticks: { precision: 0 } } } },
   });
 }
