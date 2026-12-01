@@ -136,6 +136,8 @@ export function mountPublic(activeKey: string) {
     ['lacak', '/lacak.html', 'search', 'Lacak Laporan'],
     ['statistik', '/statistik.html', 'bar-chart-fill', 'Statistik'],
     ['masuk', '/masuk.html', 'person-circle', 'Masuk'],
+    // Last link, so it is the first to fold into "Lainnya" when the bar is too narrow.
+    ['tentang', '/tentang.html', 'info-circle-fill', 'Tentang'],
   ];
   const year = new Date().getFullYear();
   setHtml(
@@ -155,7 +157,7 @@ export function mountPublic(activeKey: string) {
       <div class="col-md-5"><img src="/brand/logo-on-dark.svg" alt="LaporWarga" width="176" height="40" class="mb-3" />
         <p class="mb-0">Simulasi layanan pengaduan dan aspirasi warga. Proyek portofolio independen dengan data sintetis.
         Tidak terhubung dengan SP4N-LAPOR! atau instansi pemerintah mana pun.</p></div>
-      <div class="col-6 col-md-3"><h2>Layanan</h2><ul><li><a href="/lapor.html">Buat laporan</a></li><li><a href="/lacak.html">Lacak laporan</a></li><li><a href="/statistik.html">Statistik publik</a></li></ul></div>
+      <div class="col-6 col-md-3"><h2>Layanan</h2><ul><li><a href="/lapor.html">Buat laporan</a></li><li><a href="/lacak.html">Lacak laporan</a></li><li><a href="/statistik.html">Statistik publik</a></li><li><a href="/tentang.html">Tentang LaporWarga</a></li></ul></div>
       <div class="col-6 col-md-4"><h2>Akun</h2><ul><li><a href="/masuk.html">Masuk</a></li><li><a href="/daftar.html">Daftar akun warga</a></li></ul></div>
     </div><div class="bottom d-flex flex-wrap justify-content-between gap-2"><span>© ${year} LaporWarga · demo portofolio · jangan kirim laporan sungguhan</span><span>Foto: Muhammad Syafi Al-adam / Unsplash</span></div></div></footer>`,
   );

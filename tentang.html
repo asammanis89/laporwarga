@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <script src="/theme-init.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Tentang LaporWarga: untuk apa aplikasi ini, siapa yang memakai, dan bagaimana alurnya (demo portofolio independen, data sintetis)." />
+    <meta name="robots" content="noindex" />
+    <title>Tentang · LaporWarga</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="page" hidden>
+      <div class="container about">
+        <!-- 1. Hero -->
+        <section class="about-hero" aria-labelledby="about-title">
+          <div class="about-lead">
+            <span class="about-eyebrow"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>Tentang aplikasi</span>
+            <h1 id="about-title">LaporWarga</h1>
+            <p class="about-tagline">Keluhan warga tercatat, ditangani, lalu dijawab.</p>
+            <p class="about-sub">Warga melapor tanpa akun, mendapat nomor tiket, dan bisa memantau laporannya sampai selesai.</p>
+            <div class="about-actions">
+              <a class="btn btn-accent" href="/"><i class="bi bi-play-circle-fill me-2" aria-hidden="true"></i>Coba demo</a>
+              <a class="btn btn-outline-primary" href="#alur"><i class="bi bi-diagram-3-fill me-2" aria-hidden="true"></i>Lihat alurnya</a>
+            </div>
+            <ul class="facts" aria-label="Sekilas">
+              <li><b>8</b><span>kategori laporan</span></li>
+              <li><b>4</b><span>peran pengguna</span></li>
+              <li><b>5–14</b><span>hari batas waktu</span></li>
+            </ul>
+          </div>
+          <div class="about-visual" aria-hidden="true">
+            <div class="device">
+              <div class="device-bar"><span></span><span></span><span></span><em>laporwarga · beranda</em></div>
+              <img class="only-light" src="/about/beranda.webp" width="1440" height="900" loading="lazy" alt="" />
+              <img class="only-dark" src="/about/beranda-gelap.webp" width="1440" height="900" loading="lazy" alt="" />
+            </div>
+            <div class="phone"><img src="/about/hp.webp" width="780" height="1688" loading="lazy" alt="" /></div>
+            <div class="chip chip-ticket"><i class="bi bi-ticket-perforated-fill"></i><span><b class="mono">LW-261128-2QYEW</b>Diproses</span></div>
+            <div class="chip chip-sla"><i class="bi bi-stopwatch-fill"></i><span><b>Maks. 7 hari</b>batas waktu</span></div>
+          </div>
+          <p class="visually-hidden">Gambar: tampilan beranda LaporWarga di layar komputer dan di HP.</p>
+        </section>
+
+        <!-- 2. Masalah → Solusi -->
+        <section class="about-section" aria-labelledby="ps-title">
+          <h2 id="ps-title" class="about-h2">Masalah yang diselesaikan</h2>
+          <div class="ps-head" aria-hidden="true"><span>Sebelum</span><span></span><span>Dengan LaporWarga</span></div>
+          <ul class="ps-list">
+            <li class="ps-row about-reveal">
+              <div class="ps-card before"><span class="ico"><i class="bi bi-question-circle-fill" aria-hidden="true"></i></span><span><span class="visually-hidden">Sebelum: </span>Laporan hilang tanpa kabar</span></div>
+              <i class="bi bi-arrow-right ps-arrow" aria-hidden="true"></i>
+              <div class="ps-card after"><span class="ico"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i></span><span><span class="visually-hidden">Dengan LaporWarga: </span>Nomor tiket dan kode lacak</span></div>
+            </li>
+            <li class="ps-row about-reveal">
+              <div class="ps-card before"><span class="ico"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span><span><span class="visually-hidden">Sebelum: </span>Tidak tahu kapan ditangani</span></div>
+              <i class="bi bi-arrow-right ps-arrow" aria-hidden="true"></i>
+              <div class="ps-card after"><span class="ico"><i class="bi bi-stopwatch-fill" aria-hidden="true"></i></span><span><span class="visually-hidden">Dengan LaporWarga: </span>Batas waktu jelas per kategori</span></div>
+            </li>
+            <li class="ps-row about-reveal">
+              <div class="ps-card before"><span class="ico"><i class="bi bi-person-exclamation" aria-hidden="true"></i></span><span><span class="visually-hidden">Sebelum: </span>Takut melapor dengan nama</span></div>
+              <i class="bi bi-arrow-right ps-arrow" aria-hidden="true"></i>
+              <div class="ps-card after"><span class="ico"><i class="bi bi-incognito" aria-hidden="true"></i></span><span><span class="visually-hidden">Dengan LaporWarga: </span>Tanpa akun, boleh anonim</span></div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- 3. Alur -->
+        <section class="about-section" id="alur" aria-labelledby="flow-title">
+          <h2 id="flow-title" class="about-h2">Alurnya</h2>
+          <p class="about-note">Dari laporan masuk sampai ada jawaban.</p>
+          <div class="flow-wrap">
+            <div class="flow-track" aria-hidden="true"><span class="flow-fill"></span></div>
+            <ol class="flow">
+              <li class="flow-step"><span class="flow-ico"><i class="bi bi-pencil-square" aria-hidden="true"></i><span class="n">1</span></span><h3>Kirim laporan</h3><p>Tanpa akun, boleh anonim.</p></li>
+              <li class="flow-step"><span class="flow-ico"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i><span class="n">2</span></span><h3>Dapat tiket</h3><p>Simpan nomor tiket dan kode lacak.</p></li>
+              <li class="flow-step"><span class="flow-ico"><i class="bi bi-patch-check-fill" aria-hidden="true"></i><span class="n">3</span></span><h3>Diverifikasi</h3><p>Supervisor memeriksa lalu menugaskan.</p></li>
+              <li class="flow-step"><span class="flow-ico"><i class="bi bi-tools" aria-hidden="true"></i><span class="n">4</span></span><h3>Ditangani</h3><p>Petugas bekerja dalam batas waktu.</p></li>
+              <li class="flow-step"><span class="flow-ico"><i class="bi bi-chat-left-text-fill" aria-hidden="true"></i><span class="n">5</span></span><h3>Dijawab terbuka</h3><p>Status dan jawaban bisa dilacak.</p></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- 4. Peran -->
+        <section class="about-section" aria-labelledby="roles-title">
+          <h2 id="roles-title" class="about-h2">Siapa yang memakai</h2>
+          <ul class="role-grid">
+            <li class="role-card about-reveal"><span class="ico"><i class="bi bi-person-fill" aria-hidden="true"></i></span><h3>Warga</h3><p>Mengirim laporan dan memantau statusnya.</p></li>
+            <li class="role-card about-reveal"><span class="ico"><i class="bi bi-clipboard-check-fill" aria-hidden="true"></i></span><h3>Supervisor</h3><p>Memeriksa laporan, memberi prioritas, menugaskan petugas.</p></li>
+            <li class="role-card about-reveal"><span class="ico"><i class="bi bi-person-gear" aria-hidden="true"></i></span><h3>Petugas</h3><p>Menangani laporan dan menulis jawaban untuk warga.</p></li>
+            <li class="role-card about-reveal"><span class="ico"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></span><h3>Administrator</h3><p>Mengatur kategori, batas waktu, wilayah, dan akun.</p></li>
+          </ul>
+        </section>
+
+        <!-- 5. Fitur -->
+        <section class="about-section" aria-labelledby="feat-title">
+          <h2 id="feat-title" class="about-h2">Fitur utama</h2>
+          <ul class="feat-grid">
+            <li class="feat-tile about-reveal"><i class="bi bi-ticket-perforated-fill" aria-hidden="true"></i><span>Tiket + kode lacak</span></li>
+            <li class="feat-tile about-reveal"><i class="bi bi-stopwatch-fill" aria-hidden="true"></i><span>Batas waktu (SLA)</span></li>
+            <li class="feat-tile about-reveal"><i class="bi bi-incognito" aria-hidden="true"></i><span>Lapor anonim</span></li>
+            <li class="feat-tile about-reveal"><i class="bi bi-paperclip" aria-hidden="true"></i><span>Lampiran bukti</span></li>
+            <li class="feat-tile about-reveal"><i class="bi bi-lock-fill" aria-hidden="true"></i><span>Catatan internal</span></li>
+            <li class="feat-tile about-reveal"><i class="bi bi-bar-chart-fill" aria-hidden="true"></i><span>Statistik publik</span></li>
+          </ul>
+
+          <div class="shots about-reveal">
+            <div class="shot-tabs" role="tablist" aria-label="Contoh layar">
+              <button type="button" class="shot-tab" role="tab" id="tab-lapor" aria-controls="shot-lapor" aria-selected="true"><i class="bi bi-megaphone-fill" aria-hidden="true"></i>Melapor</button>
+              <button type="button" class="shot-tab" role="tab" id="tab-lacak" aria-controls="shot-lacak" aria-selected="false" tabindex="-1"><i class="bi bi-search" aria-hidden="true"></i>Melacak</button>
+              <button type="button" class="shot-tab" role="tab" id="tab-dasbor" aria-controls="shot-dasbor" aria-selected="false" tabindex="-1"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>Dasbor</button>
+            </div>
+            <figure class="shot" role="tabpanel" id="shot-lapor" aria-labelledby="tab-lapor">
+              <div class="shot-frame"><img src="/about/lapor.webp" width="1440" height="900" loading="lazy" alt="Formulir Buat Laporan: kategori, kecamatan, judul, uraian, lokasi, tanggal, dan lampiran bukti." /></div>
+              <figcaption>Satu halaman: pilih kategori, tulis kejadian, lampirkan bukti.</figcaption>
+            </figure>
+            <figure class="shot" role="tabpanel" id="shot-lacak" aria-labelledby="tab-lacak" hidden>
+              <div class="shot-frame"><img src="/about/lacak.webp" width="1440" height="900" loading="lazy" alt="Halaman Lacak Laporan: nomor tiket dan kode lacak, status Diproses, dan riwayat penanganan." /></div>
+              <figcaption>Nomor tiket + kode lacak menampilkan status dan riwayatnya.</figcaption>
+            </figure>
+            <figure class="shot" role="tabpanel" id="shot-dasbor" aria-labelledby="tab-dasbor" hidden>
+              <div class="shot-frame"><img src="/about/dasbor.webp" width="1440" height="900" loading="lazy" alt="Dasbor supervisor: laporan menunggu verifikasi, laporan lewat batas waktu, antrean prioritas, dan beban kerja petugas." /></div>
+              <figcaption>Supervisor melihat antrean, laporan terlambat, dan beban petugas.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 6. Coba sendiri -->
+        <section class="about-section" aria-labelledby="try-title">
+          <div class="try-box about-reveal">
+            <h2 id="try-title" class="about-h2">Coba sendiri</h2>
+            <ol class="try-steps">
+              <li><span class="n">1</span><span>Buka <a href="/lapor.html">Buat Laporan</a>, isi data contoh.</span></li>
+              <li><span class="n">2</span><span>Simpan nomor tiket dan kode lacak.</span></li>
+              <li><span class="n">3</span><span>Cek statusnya di <a href="/lacak.html">Lacak Laporan</a>.</span></li>
+            </ol>
+            <p class="about-note mb-3"><i class="bi bi-person-badge me-1" aria-hidden="true"></i>Akun demo supervisor, petugas, dan warga ada di halaman Masuk.</p>
+            <div class="about-actions">
+              <a class="btn btn-accent" href="/lapor.html"><i class="bi bi-megaphone-fill me-2" aria-hidden="true"></i>Coba demo</a>
+              <a class="btn btn-outline-primary" href="/masuk.html"><i class="bi bi-person-circle me-2" aria-hidden="true"></i>Akun demo</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. Footer kecil -->
+        <p class="about-foot"><span><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Demo portofolio independen, bukan sistem resmi. Semua data sintetis.</span>
+          <a href="https://github.com/asammanis89/laporwarga" rel="noopener"><i class="bi bi-github me-1" aria-hidden="true"></i>Kode di GitHub</a></p>
+      </div>
+    </div>
+    <script type="module" src="/src/client/pages/tentang.ts"></script>
+  </body>
+</html>
