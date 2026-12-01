@@ -9,7 +9,7 @@
 
 Aplikasi web pengaduan warga: setiap laporan dapat nomor tiket, diperiksa, ditangani dalam batas waktu, dan dijawab terbuka.
 
-[**Coba demo langsung →**](https://laporwarga-demo.space.fast/) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
+[**Coba demo langsung →**](https://laporwarga-demo.space.fast/) &nbsp;·&nbsp; [Tentang aplikasi](https://laporwarga-demo.space.fast/tentang.html) &nbsp;·&nbsp; [Panduan pengguna](docs/USER_GUIDE.md) &nbsp;·&nbsp; [Dokumentasi teknis](#dokumentasi)
 
 ![Demo live](https://img.shields.io/badge/demo-live-1F7A63?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-081C2D?style=flat-square&logo=typescript&logoColor=white)
